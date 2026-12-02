@@ -13,7 +13,7 @@
 #define MESH_PASSWORD        "meshpass123"
 #define MESH_PORT            5555
 #define DEFAULT_MESH_CHANNEL 1
-#define WIFI_ROUTER_SSID     "NAMA_WIFI"  // Opsional: samakan dengan Gateway untuk auto-detect channel
+#define WIFI_ROUTER_SSID     "Eduroam"  // Opsional: samakan dengan Gateway untuk auto-detect channel
 
 // ---------- Durasi Timer Mode Normal (ms) ----------
 #define NORMAL_SCHED_CHECK_MS    30000UL    // 30 detik
