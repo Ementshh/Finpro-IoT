@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Finpro-IoT Smart Medication Dispenser",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp_gateway",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_gw",
+      "top": 60,
+      "left": 160,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_gw",
+      "top": 120,
+      "left": 160,
+      "attrs": { "color": "blue", "label": "WiFi Status" }
+    }
+  ],
+  "connections": [
+    [ "esp_gateway:D2", "r_gw:1", "blue", [ "v0" ] ],
+    [ "r_gw:2", "led_gw:A", "blue", [ "v0" ] ],
+    [ "led_gw:C", "esp_gateway:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

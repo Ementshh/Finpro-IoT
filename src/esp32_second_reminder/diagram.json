@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "Finpro-IoT Smart Medication Dispenser",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp_second",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buz_rem",
+      "top": -120,
+      "left": 150,
+      "attrs": { "volume": "0.5" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_rem",
+      "top": 40,
+      "left": -130,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_rem",
+      "top": 100,
+      "left": -130,
+      "attrs": { "color": "yellow", "label": "Reminder LED" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_mute",
+      "top": 140,
+      "left": 150,
+      "attrs": { "color": "blue", "label": "Mute Alarm" }
+    }
+  ],
+  "connections": [
+    [ "esp_second:D25", "buz_rem:2", "cyan", [ "v0" ] ],
+    [ "buz_rem:1", "esp_second:GND.2", "black", [ "v0" ] ],
+    [ "esp_second:D26", "r_rem:1", "orange", [ "v0" ] ],
+    [ "r_rem:2", "led_rem:A", "orange", [ "v0" ] ],
+    [ "led_rem:C", "esp_second:GND.2", "black", [ "v0" ] ],
+    [ "btn_mute:1.l", "esp_second:D4", "purple", [ "v0" ] ],
+    [ "btn_mute:2.l", "esp_second:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

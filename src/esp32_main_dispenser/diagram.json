@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "author": "Finpro-IoT Smart Medication Dispenser",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp_main",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc1",
+      "top": -160,
+      "left": 140,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "reed1",
+      "top": -60,
+      "left": -150,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_confirm",
+      "top": 30,
+      "left": -160,
+      "attrs": { "color": "green", "label": "Confirm / BLE 3s" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_main",
+      "top": 120,
+      "left": -140,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_main",
+      "top": 170,
+      "left": -140,
+      "attrs": { "color": "red", "label": "Alarm LED" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buz_main",
+      "top": 130,
+      "left": 150,
+      "attrs": { "volume": "0.5" }
+    }
+  ],
+  "connections": [
+    [ "esp_main:3V3", "rtc1:5V", "red", [ "v0" ] ],
+    [ "esp_main:GND.1", "rtc1:GND", "black", [ "v0" ] ],
+    [ "esp_main:D21", "rtc1:SDA", "green", [ "v0" ] ],
+    [ "esp_main:D22", "rtc1:SCL", "blue", [ "v0" ] ],
+    [ "reed1:2", "esp_main:D4", "yellow", [ "v0" ] ],
+    [ "reed1:1", "esp_main:GND.1", "black", [ "v0" ] ],
+    [ "btn_confirm:1.l", "esp_main:D5", "purple", [ "v0" ] ],
+    [ "btn_confirm:2.l", "esp_main:GND.1", "black", [ "v0" ] ],
+    [ "esp_main:D26", "r_main:1", "orange", [ "v0" ] ],
+    [ "r_main:2", "led_main:A", "orange", [ "v0" ] ],
+    [ "led_main:C", "esp_main:GND.2", "black", [ "v0" ] ],
+    [ "esp_main:D27", "buz_main:2", "cyan", [ "v0" ] ],
+    [ "buz_main:1", "esp_main:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

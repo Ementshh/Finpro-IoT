@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "author": "Finpro-IoT Smart Medication Dispenser",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "lbl_main",
+      "top": -230,
+      "left": -40,
+      "attrs": { "text": "ESP32 #1 - MAIN (Dispenser Node)" }
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp_main",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc1",
+      "top": -160,
+      "left": 140,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "reed1",
+      "top": -60,
+      "left": -150,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_confirm",
+      "top": 30,
+      "left": -160,
+      "attrs": { "color": "green", "label": "Confirm / BLE 3s" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_main",
+      "top": 120,
+      "left": -140,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_main",
+      "top": 170,
+      "left": -140,
+      "attrs": { "color": "red", "label": "Alarm LED" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buz_main",
+      "top": 130,
+      "left": 150,
+      "attrs": { "volume": "0.5" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_second",
+      "top": -230,
+      "left": 450,
+      "attrs": { "text": "ESP32 #2 - SECOND (Reminder Node)" }
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp_second",
+      "top": 0,
+      "left": 500,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buz_rem",
+      "top": -120,
+      "left": 650,
+      "attrs": { "volume": "0.5" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_rem",
+      "top": 40,
+      "left": 370,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_rem",
+      "top": 100,
+      "left": 370,
+      "attrs": { "color": "yellow", "label": "Reminder LED" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_mute",
+      "top": 140,
+      "left": 650,
+      "attrs": { "color": "blue", "label": "Mute Alarm" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_gateway",
+      "top": -230,
+      "left": 900,
+      "attrs": { "text": "ESP32 #3 - THIRD (Gateway / Root)" }
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp_gateway",
+      "top": 0,
+      "left": 940,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_gw",
+      "top": 60,
+      "left": 1100,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_gw",
+      "top": 120,
+      "left": 1100,
+      "attrs": { "color": "blue", "label": "WiFi Status" }
+    }
+  ],
+  "connections": [
+    [ "esp_main:3V3", "rtc1:5V", "red", [ "v0" ] ],
+    [ "esp_main:GND.1", "rtc1:GND", "black", [ "v0" ] ],
+    [ "esp_main:D21", "rtc1:SDA", "green", [ "v0" ] ],
+    [ "esp_main:D22", "rtc1:SCL", "blue", [ "v0" ] ],
+    [ "reed1:2", "esp_main:D4", "yellow", [ "v0" ] ],
+    [ "reed1:1", "esp_main:GND.1", "black", [ "v0" ] ],
+    [ "btn_confirm:1.l", "esp_main:D5", "purple", [ "v0" ] ],
+    [ "btn_confirm:2.l", "esp_main:GND.1", "black", [ "v0" ] ],
+    [ "esp_main:D26", "r_main:1", "orange", [ "v0" ] ],
+    [ "r_main:2", "led_main:A", "orange", [ "v0" ] ],
+    [ "led_main:C", "esp_main:GND.2", "black", [ "v0" ] ],
+    [ "esp_main:D27", "buz_main:2", "cyan", [ "v0" ] ],
+    [ "buz_main:1", "esp_main:GND.2", "black", [ "v0" ] ],
+
+    [ "esp_second:D25", "buz_rem:2", "cyan", [ "v0" ] ],
+    [ "buz_rem:1", "esp_second:GND.2", "black", [ "v0" ] ],
+    [ "esp_second:D26", "r_rem:1", "orange", [ "v0" ] ],
+    [ "r_rem:2", "led_rem:A", "orange", [ "v0" ] ],
+    [ "led_rem:C", "esp_second:GND.2", "black", [ "v0" ] ],
+    [ "btn_mute:1.l", "esp_second:D4", "purple", [ "v0" ] ],
+    [ "btn_mute:2.l", "esp_second:GND.1", "black", [ "v0" ] ],
+
+    [ "esp_gateway:D2", "r_gw:1", "blue", [ "v0" ] ],
+    [ "r_gw:2", "led_gw:A", "blue", [ "v0" ] ],
+    [ "led_gw:C", "esp_gateway:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

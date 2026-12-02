@@ -1,0 +1,8 @@
+.pio/
+build/
+*.exe
+*.o
+*.bin
+*.elf
+Rancangan_Lengkap_Rangkaian_dan_Kode_Dispenser_Obat.md
+Rancangan_Smart_Medication_Dispenser_Reminder.md
