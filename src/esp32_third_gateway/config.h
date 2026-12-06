@@ -2,13 +2,13 @@
 
 // ---------- Kredensial Blynk (WAJIB sebelum #include <BlynkSimpleEsp32.h>) ----------
 // Biarkan "YOUR_AUTH_TOKEN" jika hanya menggunakan MQTT + Node-RED (Blynk otomatis dilewati)
-#define BLYNK_TEMPLATE_ID    "YOUR_TEMPLATE_ID"
-#define BLYNK_TEMPLATE_NAME  "MedDispenser"
-#define BLYNK_AUTH_TOKEN     "YOUR_AUTH_TOKEN"
+#define BLYNK_TEMPLATE_ID "TMPL6TQisSOdT"
+#define BLYNK_TEMPLATE_NAME "MedDispenser"
+#define BLYNK_AUTH_TOKEN "DFwjXP35FjLFVrTfnGSrArUWOxA9Z8ad"
 
 // ---------- Kredensial WiFi Router / Hotspot ----------
-#define WIFI_SSID            "NAMA_WIFI"
-#define WIFI_PASSWORD        "PASSWORD_WIFI"
+#define WIFI_SSID            "sayamgoreng"
+#define WIFI_PASSWORD        "kalilinuxx"
 
 // ---------- Konfigurasi MQTT Broker ----------
 // Default memakai broker publik gratis agar langsung siap demo; ganti ke IP lokal Mosquitto bila perlu

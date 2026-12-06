@@ -10,7 +10,7 @@
 #define MESH_PASSWORD        "meshpass123"
 #define MESH_PORT            5555
 #define DEFAULT_MESH_CHANNEL 1
-#define WIFI_ROUTER_SSID     "NAMA_WIFI"
+#define WIFI_ROUTER_SSID     "sayamgoreng"
 
 // ---------- Durasi Mute ----------
 #define NORMAL_MUTE_MS       600000UL  // 10 menit
